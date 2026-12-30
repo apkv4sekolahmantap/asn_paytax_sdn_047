@@ -1,0 +1,614 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Rekap Tahunan - ASN PayTax SDN 047</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#ffb2bd",
+            "surface-white": "#FFFFFF",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "status-locked": "#475569",
+            "inverse-on-surface": "#ffecf1",
+            "on-primary-container": "#ff97a8",
+            "on-tertiary-fixed-variant": "#5e4200",
+            "status-warning": "#D97706",
+            "status-success": "#16A34A",
+            "on-surface-variant": "#574144",
+            "on-tertiary-fixed": "#271900",
+            "border-warm": "#E8DDD3",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#5e4201",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#8a1538",
+            "outline-variant": "#debfc2",
+            "secondary": "#9c3f54",
+            "inverse-primary": "#ffb2bd",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#d8af67",
+            "secondary-fixed": "#ffd9de",
+            "surface": "#fff8f8",
+            "primary": "#670024",
+            "primary-fixed": "#ffd9dd",
+            "surface-container-low": "#fff0f3",
+            "on-surface": "#23191d",
+            "on-primary-fixed": "#400013",
+            "tertiary-fixed-dim": "#eac076",
+            "on-background": "#23191d",
+            "on-secondary-fixed-variant": "#7e283d",
+            "surface-container-high": "#f7e3e9",
+            "outline": "#8a7174",
+            "background": "#fff8f8",
+            "on-secondary-fixed": "#400014",
+            "surface-bright": "#fff8f8",
+            "secondary-container": "#fd8ca1",
+            "tertiary-fixed": "#ffdea7",
+            "secondary-fixed-dim": "#ffb2be",
+            "destructive-red": "#DC2626",
+            "surface-container": "#fde9ee",
+            "surface-container-highest": "#f1dee3",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-variant": "#f1dee3",
+            "background-cream": "#F7F0E8",
+            "primary-container": "#8a1538",
+            "surface-tint": "#aa304f",
+            "surface-dim": "#e9d5da",
+            "tertiary": "#422d00",
+            "inverse-surface": "#392d31",
+            "on-secondary-container": "#772238"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "caption": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom subtle scrollbar for wide 12-month payroll matrix */
+    .matrix-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .matrix-scroll::-webkit-scrollbar-track {
+      background: #F7F0E8;
+      border-radius: 4px;
+    }
+    .matrix-scroll::-webkit-scrollbar-thumb {
+      background: #debfc2;
+      border-radius: 4px;
+    }
+    .matrix-scroll::-webkit-scrollbar-thumb:hover {
+      background: #8a1538;
+    }
+  </style>
+</head>
+<body class="bg-background-cream text-on-surface antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Desktop SideNavBar (Fixed 240px) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-60 bg-primary shadow-md z-40">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div class="space-y-8">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-tertiary-fixed-dim shadow-sm shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<div class="text-headline-sm font-headline-sm font-bold text-on-primary leading-tight">ASN PayTax</div>
+<div class="text-caption font-caption text-primary-fixed">SDN 047 Tarakan</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dasbor</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Data Pegawai</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-r-lg text-label-lg font-label-lg border-l-4 border-tertiary-fixed-dim text-on-primary font-semibold bg-primary-container/60 transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Rekap Gaji</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Rekonsiliasi Pajak</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer User & Logout -->
+<div class="space-y-3 pt-4 border-t border-primary-container/60">
+<div class="flex items-center gap-3 px-2 py-1.5">
+<img alt="Foto profil Bendahara SDN 047 Tarakan" class="w-9 h-9 rounded-full object-cover border border-tertiary-fixed-dim/50 shrink-0" data-alt="A warm, professional portrait of an Indonesian female school treasurer wearing a neat maroon batik uniform and hijab, smiling softly in a bright, modern elementary school office with natural daylight and soft cream background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCle2L6i73JgkSCCztg9G4liJyb8hFYC1I_c5_yvPxQMXxWUQBHZS7TAcrMQXGYeW03nWHOEQ0IhKj6jeJw9YBJKVDoMtnn3_cFwS4Ldlqxt3LmuhLL-s3-lwALvRrMmG4T96zz_xMh3gAC-OEJ44xUpZZjj9rC4E3nLc8BTOlXEQggu5jRsKHT_BZMRJ5KMrk6Dge0QyL6Lqaie07fZIJzzH0nU2ZWhD3ipjgimmk">
+<div class="min-w-0">
+<p class="text-label-lg font-label-lg text-on-primary truncate">Siti Aminah, S.E.</p>
+<p class="text-caption font-caption text-primary-fixed truncate">Bendahara Sekolah</p>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-60 pb-24 md:pb-12 min-w-0">
+<div class="max-w-[1440px] mx-auto px-4 md:px-6 py-6 space-y-8">
+<!-- Page Header -->
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<div class="flex items-center gap-3 flex-wrap">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface">Rekap Tahunan</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md font-label-md bg-tertiary-fixed text-on-tertiary-fixed-variant" id="recap-status-badge">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Belum Diverifikasi</span>
+</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">
+            Konsolidasi penghasilan, tunjangan, dan potongan pajak 12 bulan untuk pelaporan SPT Tahunan Coretax.
+          </p>
+</div>
+<div class="flex items-center gap-2 text-caption font-caption text-on-surface-variant bg-surface-white px-3 py-2 rounded-lg border border-border-warm shadow-sm self-start sm:self-auto">
+<span class="material-symbols-outlined text-[16px] text-primary-container">verified_user</span>
+<span>Terakhir diperbarui: <strong class="text-on-surface">14 Des 2026, 09:42 WITA</strong></span>
+</div>
+</header>
+<!-- Filter & Action Bar -->
+<section class="bg-surface-white rounded-xl border border-border-warm p-4 md:p-5 shadow-[0_2px_8px_rgba(43,32,36,0.06)]">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+<!-- Filters -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-4 flex-1">
+<!-- Tahun -->
+<div class="sm:col-span-3">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="filter-tahun">Tahun Pajak</label>
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-9 rounded-lg border border-border-warm bg-surface-white text-body-md font-body-md text-on-surface focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-colors" id="filter-tahun">
+<option selected="" value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+</select>
+</div>
+</div>
+<!-- Pegawai -->
+<div class="sm:col-span-9">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="filter-pegawai">Pegawai ASN</label>
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-9 rounded-lg border border-border-warm bg-surface-white text-body-md font-body-md text-on-surface focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-colors" id="filter-pegawai">
+<option selected="" value="budi">Budi Santoso, S.Pd - NIP 198504122010011012</option>
+<option value="ratna">Ratna Dewi, S.Pd.SD - NIP 198209182008012009</option>
+<option value="hendra">Hendra Wijaya, S.Pd - NIP 199001252015021003</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-2.5 pt-2 lg:pt-0">
+<button class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg border border-border-warm bg-surface-white text-label-lg font-label-lg text-on-surface hover:bg-background-cream transition-all duration-200 active:scale-[0.98]" onclick="showToast('Mengunduh Rekap Tahunan dalam format Excel (.xlsx)...')" type="button">
+<span class="material-symbols-outlined text-[18px] text-status-success">table_view</span>
+<span>Unduh Excel</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg border border-border-warm bg-surface-white text-label-lg font-label-lg text-on-surface hover:bg-background-cream transition-all duration-200 active:scale-[0.98]" onclick="showToast('Menyiapkan dokumen PDF Bukti Potong &amp; Rekap Tahunan...')" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary-container">picture_as_pdf</span>
+<span>Unduh PDF</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-primary-container hover:bg-primary text-label-lg font-label-lg text-on-primary shadow-sm transition-all duration-200 active:scale-[0.98]" id="btn-kunci-rekap" onclick="toggleLockRecap()" type="button">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span>Kunci Rekap</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Summary Bento Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+  <div class="bg-surface-white rounded-xl border border-border-warm p-3.5 shadow-[0_2px_8px_rgba(43,32,36,0.06)]">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-label-md font-label-md font-semibold text-on-surface-variant truncate">Penghasilan Tidak Final</span>
+      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-container text-primary-container shrink-0">54,8%</span>
+    </div>
+    <p class="text-headline-sm font-headline-sm font-bold text-on-surface tabular-nums mt-1.5">Rp 72.840.000</p>
+    <p class="text-xs text-on-surface-variant truncate mt-1">Gaji Pokok, Tunj. Keluarga, Jabatan/Umum, THR &amp; Gaji ke-13</p>
+  </div>
+  <div class="bg-surface-white rounded-xl border border-border-warm p-3.5 shadow-[0_2px_8px_rgba(43,32,36,0.06)]">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-label-md font-label-md font-semibold text-on-surface-variant truncate">Penghasilan Final (TPG)</span>
+      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-tertiary-fixed/60 text-on-tertiary-fixed-variant shrink-0">40,7%</span>
+    </div>
+    <p class="text-headline-sm font-headline-sm font-bold text-on-surface tabular-nums mt-1.5">Rp 54.000.000</p>
+    <p class="text-xs text-on-surface-variant truncate mt-1">Tunjangan Profesi Guru (TPG) / Sertifikasi</p>
+  </div>
+  <div class="bg-surface-white rounded-xl border border-border-warm p-3.5 shadow-[0_2px_8px_rgba(43,32,36,0.06)]">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-label-md font-label-md font-semibold text-on-surface-variant truncate">Bukan Objek Pajak</span>
+      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-background-cream text-on-surface-variant shrink-0">4,5%</span>
+    </div>
+    <p class="text-headline-sm font-headline-sm font-bold text-on-surface tabular-nums mt-1.5">Rp 6.000.000</p>
+    <p class="text-xs text-on-surface-variant truncate mt-1">Uang Makan / Bantuan Non-Objek Pajak</p>
+  </div>
+</section>
+<!-- Large 12-Month Payroll Matrix Table -->
+<section class="bg-surface-white rounded-xl border border-border-warm shadow-[0_2px_8px_rgba(43,32,36,0.06)] overflow-hidden">
+<div class="px-5 py-4 border-b border-border-warm flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-surface-white">
+<div>
+<h2 class="text-title-md font-title-md text-on-surface">Matriks Rincian Gaji &amp; Pajak 12 Bulan</h2>
+<p class="text-caption font-caption text-on-surface-variant">Geser tabel ke kanan untuk melihat rincian bulan Januari hingga Desember 2026.</p>
+</div>
+<span class="text-caption font-caption text-on-surface-variant bg-background-cream px-2.5 py-1 rounded-md border border-border-warm self-start sm:self-auto">
+            Satuan: Rupiah (IDR)
+          </span>
+</div>
+<div class="px-5 py-3.5 border-b border-border-warm bg-background-cream/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="relative flex-1 sm:max-w-xs"><span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span><input type="text" id="search-komponen" placeholder="Cari nama komponen gaji..." class="w-full h-10 pl-9 pr-3 rounded-lg border border-border-warm bg-surface-white text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-colors"></div><div class="sm:w-56"><select id="filter-kategori" aria-label="Filter Kategori Komponen" class="w-full h-10 pl-3 pr-9 rounded-lg border border-border-warm bg-surface-white text-body-md font-body-md text-on-surface focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-colors"><option value="all" selected="">Semua Kategori</option><option value="tidak-final">Tidak Final</option><option value="final">Final</option><option value="bukan-objek">Bukan Objek Pajak</option><option value="potongan">Potongan</option></select></div></div><div class="overflow-x-auto matrix-scroll relative">
+<table class="w-full border-collapse text-left min-w-[1400px]">
+<thead>
+<tr class="bg-background-cream/80 border-b border-border-warm">
+<th class="sticky left-0 z-20 bg-background-cream px-5 py-3.5 text-label-md font-label-md font-semibold text-on-surface min-w-[260px] shadow-[2px_0_6px_-2px_rgba(43,32,36,0.08)]" scope="col">
+                  Komponen Gaji
+                </th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Jan</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Feb</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Mar</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Apr</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Mei</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Jun</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Jul</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Agu</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Sep</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Okt</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Nov</th>
+<th class="px-4 py-3.5 text-label-md font-label-md font-semibold text-on-surface-variant text-right min-w-[115px]" scope="col">Des</th>
+<th class="px-5 py-3.5 text-label-md font-label-md font-bold text-primary-container text-right min-w-[140px] bg-surface-container-low/60 border-l border-border-warm" scope="col">Total Tahunan</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-warm text-body-md font-body-md">
+<!-- Group 1: Penghasilan Tidak Final -->
+<tr class="hover:bg-background-cream/40 transition-colors">
+<td class="sticky left-0 z-10 bg-surface-white px-5 py-3 font-medium text-on-surface shadow-[2px_0_6px_-2px_rgba(43,32,36,0.06)]">Gaji Pokok</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums bg-tertiary-fixed/50"><div class="flex flex-col items-end gap-0.5"><span class="font-medium text-on-surface">Rp 4.500.000</span><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant border border-tertiary-fixed-dim">Rapel · Feb</span></div></td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-5 py-3 text-right tabular-nums font-semibold bg-surface-container-low/30 border-l border-border-warm">Rp 54.000.000</td>
+</tr>
+<tr class="hover:bg-background-cream/40 transition-colors">
+<td class="sticky left-0 z-10 bg-surface-white px-5 py-3 font-medium text-on-surface shadow-[2px_0_6px_-2px_rgba(43,32,36,0.06)]">Tunjangan Keluarga (Istri/Anak)</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 630.000</td>
+<td class="px-5 py-3 text-right tabular-nums font-semibold bg-surface-container-low/30 border-l border-border-warm">Rp 7.560.000</td>
+</tr>
+<tr class="hover:bg-background-cream/40 transition-colors">
+<td class="sticky left-0 z-10 bg-surface-white px-5 py-3 font-medium text-on-surface shadow-[2px_0_6px_-2px_rgba(43,32,36,0.06)]">Tunjangan Jabatan Fungsional</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 540.000</td>
+<td class="px-5 py-3 text-right tabular-nums font-semibold bg-surface-container-low/30 border-l border-border-warm">Rp 6.480.000</td>
+</tr>
+<tr class="hover:bg-background-cream/40 transition-colors">
+<td class="sticky left-0 z-10 bg-surface-white px-5 py-3 font-medium text-on-surface shadow-[2px_0_6px_-2px_rgba(43,32,36,0.06)]">Tunjangan Beras</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 400.000</td>
+<td class="px-5 py-3 text-right tabular-nums font-semibold bg-surface-container-low/30 border-l border-border-warm">Rp 4.800.000</td>
+</tr>
+<!-- Subtotal 1 -->
+<tr class="bg-surface-container-low/70 font-semibold text-on-surface">
+<td class="sticky left-0 z-10 bg-surface-container-low px-5 py-3.5 text-primary-container shadow-[2px_0_6px_-2px_rgba(43,32,36,0.08)]">Subtotal Penghasilan Tidak Final</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 6.070.000</td>
+<td class="px-5 py-3.5 text-right tabular-nums text-primary-container font-bold border-l border-border-warm">Rp 72.840.000</td>
+</tr>
+<!-- Group 2: Penghasilan Final (TPG) -->
+<tr class="hover:bg-background-cream/40 transition-colors">
+<td class="sticky left-0 z-10 bg-surface-white px-5 py-3 font-medium text-on-surface shadow-[2px_0_6px_-2px_rgba(43,32,36,0.06)]">Tunjangan Profesi Guru (TPG)</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums bg-tertiary-fixed/50"><div class="flex flex-col items-end gap-0.5"><span class="font-medium text-on-surface">Rp 4.500.000</span><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant border border-tertiary-fixed-dim">Rapel · Jan–Mar</span></div></td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-5 py-3 text-right tabular-nums font-semibold bg-surface-container-low/30 border-l border-border-warm">Rp 54.000.000</td>
+</tr>
+<!-- Subtotal 2 -->
+<tr class="bg-tertiary-fixed/35 font-semibold text-on-surface">
+<td class="sticky left-0 z-10 bg-tertiary-fixed/50 px-5 py-3.5 text-on-tertiary-fixed-variant shadow-[2px_0_6px_-2px_rgba(43,32,36,0.08)]">Subtotal Penghasilan Final (TPG)</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 4.500.000</td>
+<td class="px-5 py-3.5 text-right tabular-nums text-on-tertiary-fixed-variant font-bold border-l border-border-warm">Rp 54.000.000</td>
+</tr>
+<!-- Group 3: Bukan Objek Pajak -->
+<tr class="hover:bg-background-cream/40 transition-colors">
+<td class="sticky left-0 z-10 bg-surface-white px-5 py-3 font-medium text-on-surface shadow-[2px_0_6px_-2px_rgba(43,32,36,0.06)]">Uang Makan / Bantuan Non-Objek</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3 text-right tabular-nums bg-surface-container"><span class="text-caption font-medium text-on-surface-variant">— (Kosong)</span></td>
+<td class="px-4 py-3 text-right tabular-nums bg-surface-container"><span class="text-caption font-medium text-on-surface-variant">— (Kosong)</span></td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3 text-right tabular-nums">Rp 500.000</td>
+<td class="px-5 py-3 text-right tabular-nums font-semibold bg-surface-container-low/30 border-l border-border-warm">Rp 6.000.000</td>
+</tr>
+<!-- Subtotal 3 -->
+<tr class="bg-background-cream/70 font-semibold text-on-surface">
+<td class="sticky left-0 z-10 bg-background-cream px-5 py-3.5 text-on-surface shadow-[2px_0_6px_-2px_rgba(43,32,36,0.08)]">Subtotal Bukan Objek Pajak</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-4 py-3.5 text-right tabular-nums">Rp 500.000</td>
+<td class="px-5 py-3.5 text-right tabular-nums font-bold border-l border-border-warm">Rp 6.000.000</td>
+</tr>
+<!-- Group 4: Potongan -->
+<tr class="hover:bg-background-cream/40 transition-colors">
+<td class="sticky left-0 z-10 bg-surface-white px-5 py-3 font-medium text-on-surface shadow-[2px_0_6px_-2px_rgba(43,32,36,0.06)]">IWP 8% (Taspen) &amp; BPJS 1%</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 510.000</td>
+<td class="px-5 py-3 text-right tabular-nums font-semibold text-destructive-red bg-surface-container-low/30 border-l border-border-warm">-Rp 6.120.000</td>
+</tr>
+<tr class="hover:bg-background-cream/40 transition-colors">
+<td class="sticky left-0 z-10 bg-surface-white px-5 py-3 font-medium text-on-surface shadow-[2px_0_6px_-2px_rgba(43,32,36,0.06)]">PPh 21 Dipotong (TER / Final)</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.667</td>
+<td class="px-4 py-3 text-right tabular-nums text-destructive-red">-Rp 426.663</td>
+<td class="px-5 py-3 text-right tabular-nums font-semibold text-destructive-red bg-surface-container-low/30 border-l border-border-warm">-Rp 5.120.000</td>
+</tr>
+<!-- Subtotal 4: Total Potongan -->
+<tr class="bg-error-container/35 font-semibold text-destructive-red">
+<td class="sticky left-0 z-10 bg-error-container/50 px-5 py-3.5 text-on-error-container shadow-[2px_0_6px_-2px_rgba(43,32,36,0.08)]">Total Potongan</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.667</td>
+<td class="px-4 py-3.5 text-right tabular-nums">-Rp 936.663</td>
+<td class="px-5 py-3.5 text-right tabular-nums font-bold border-l border-border-warm">-Rp 11.240.000</td>
+</tr>
+<!-- Grand Total -->
+<tr class="bg-primary text-on-primary font-bold">
+<td class="sticky left-0 z-10 bg-primary px-5 py-4 shadow-[2px_0_6px_-2px_rgba(0,0,0,0.2)]">Penghasilan Neto Diterima (THP)</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.333</td>
+<td class="px-4 py-4 text-right tabular-nums">Rp 10.133.337</td>
+<td class="px-5 py-4 text-right tabular-nums text-tertiary-fixed-dim border-l border-border-warm">Rp 121.600.000</td>
+</tr>
+</tbody>
+</table>
+</div><div class="px-5 py-3 border-t border-border-warm bg-background-cream/40 flex flex-wrap items-center gap-4 text-xs text-on-surface-variant"><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-tertiary-fixed/50 border border-tertiary-fixed-dim shrink-0"></span><span>Sel Rapel (terdapat periode hak berbeda)</span></div><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-surface-container border border-outline-variant/40 shrink-0"></span><span>Bulan Kosong (belum ada data)</span></div><div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-surface-container-lowest border border-outline-variant/40 shrink-0"></span><span>Data Normal</span></div></div>
+</section>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav aria-label="Navigasi Bawah" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-white shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface rounded-xl transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-label-md font-label-md mt-0.5">Dasbor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface rounded-xl transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[22px]">group</span>
+<span class="text-label-md font-label-md mt-0.5">Pegawai</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-background-cream text-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-label-md font-label-md font-semibold mt-0.5">Gaji</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface rounded-xl transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="text-label-md font-label-md mt-0.5">Pajak</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface rounded-xl transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="text-label-md font-label-md mt-0.5">Akun</span>
+</a>
+</nav>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 hidden items-center gap-3 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-lg text-body-md font-body-md" id="toast">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[20px]">info</span>
+<span id="toast-message"></span>
+</div>
+<script>
+    let isLocked = false;
+    let toastTimer;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    function toggleLockRecap() {
+      isLocked = !isLocked;
+      const badge = document.getElementById('recap-status-badge');
+      const btn = document.getElementById('btn-kunci-rekap');
+
+      if (isLocked) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md font-label-md bg-surface-variant text-status-locked';
+        badge.innerHTML = '<span class="material-symbols-outlined text-[16px]">lock</span><span>Terkunci</span>';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">lock_open</span><span>Buka Kunci</span>';
+        showToast('Rekap Tahunan 2026 berhasil dikunci untuk pelaporan Coretax.');
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md font-label-md bg-tertiary-fixed text-on-tertiary-fixed-variant';
+        badge.innerHTML = '<span class="material-symbols-outlined text-[16px]">schedule</span><span>Belum Diverifikasi</span>';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">lock</span><span>Kunci Rekap</span>';
+        showToast('Kunci Rekap Tahunan dibuka kembali.');
+      }
+    }
+  </script>
+
+
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>

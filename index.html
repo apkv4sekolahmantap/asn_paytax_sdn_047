@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASN PayTax SDN 047 — Rekap Gaji &amp; Pajak Tahunan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#ffb2bd",
+            "surface-white": "#FFFFFF",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "status-locked": "#475569",
+            "inverse-on-surface": "#ffecf1",
+            "on-primary-container": "#ff97a8",
+            "on-tertiary-fixed-variant": "#5e4200",
+            "status-warning": "#D97706",
+            "status-success": "#16A34A",
+            "on-surface-variant": "#574144",
+            "on-tertiary-fixed": "#271900",
+            "border-warm": "#E8DDD3",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#5e4201",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#8a1538",
+            "outline-variant": "#debfc2",
+            "secondary": "#9c3f54",
+            "inverse-primary": "#ffb2bd",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#d8af67",
+            "secondary-fixed": "#ffd9de",
+            "surface": "#fff8f8",
+            "primary": "#670024",
+            "primary-fixed": "#ffd9dd",
+            "surface-container-low": "#fff0f3",
+            "on-surface": "#23191d",
+            "on-primary-fixed": "#400013",
+            "tertiary-fixed-dim": "#eac076",
+            "on-background": "#23191d",
+            "on-secondary-fixed-variant": "#7e283d",
+            "surface-container-high": "#f7e3e9",
+            "outline": "#8a7174",
+            "background": "#fff8f8",
+            "on-secondary-fixed": "#400014",
+            "surface-bright": "#fff8f8",
+            "secondary-container": "#fd8ca1",
+            "tertiary-fixed": "#ffdea7",
+            "secondary-fixed-dim": "#ffb2be",
+            "destructive-red": "#DC2626",
+            "surface-container": "#fde9ee",
+            "surface-container-highest": "#f1dee3",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-variant": "#f1dee3",
+            "background-cream": "#F7F0E8",
+            "primary-container": "#8a1538",
+            "surface-tint": "#aa304f",
+            "surface-dim": "#e9d5da",
+            "tertiary": "#422d00",
+            "inverse-surface": "#392d31",
+            "on-secondary-container": "#772238"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "caption": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background-cream text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-surface-white shadow-sm">
+<nav class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<a class="flex items-center gap-3 active:scale-[0.98] transition-all duration-200" href="#beranda">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-on-primary" data-icon="account_balance">account_balance</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-primary tracking-tight">ASN PayTax SDN 047</span>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-primary-container font-semibold hover:text-primary transition-colors duration-200" href="#beranda">Beranda</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#fitur">Fitur</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#alur-kerja">Alur Kerja</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#bantuan">Bantuan</a>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary px-4 py-2.5 text-label-lg font-label-lg font-semibold shadow-sm active:scale-[0.98] transition-all duration-200" href="#masuk">
+<span>Masuk</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-primary-container to-primary text-on-primary py-16 lg:py-24" id="beranda">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Copy -->
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 rounded-full bg-surface-white/10 px-3.5 py-1.5 text-label-md font-label-md text-tertiary-fixed">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified_user">verified_user</span>
+<span>Sistem Internal Bendahara &amp; ASN SDN 047 Tarakan</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-display-lg md:text-display-lg text-on-primary">
+            Rekap Gaji &amp; Pajak Tahunan ASN SDN 047 Lebih Rapi
+          </h1>
+<p class="font-body-lg text-body-lg text-primary-fixed max-w-xl">
+            Kumpulkan rincian gaji pokok, tunjangan, dan potongan pajak selama 12 bulan dalam satu tempat untuk mencocokkan bukti potong BPA1/BPA2 sebelum pelaporan SPT Tahunan di Coretax.
+          </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center justify-center gap-2 rounded-lg bg-tertiary-fixed-dim hover:bg-tertiary-fixed text-on-tertiary-fixed px-6 py-3 text-label-lg font-label-lg font-semibold shadow-md active:scale-[0.98] transition-all duration-200" href="#masuk">
+<span>Masuk</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="login">login</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 rounded-lg bg-surface-white/10 hover:bg-surface-white/20 text-on-primary px-5 py-3 text-label-lg font-label-lg font-medium transition-all duration-200" href="#alur-kerja">
+<span>Lihat Alur Kerja</span>
+</a>
+</div>
+<div class="pt-4 flex flex-wrap items-center gap-6 text-label-md font-label-md text-primary-fixed">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim" data-icon="check_circle">check_circle</span>
+<span>Matriks 12 Bulan</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim" data-icon="check_circle">check_circle</span>
+<span>Cek Silang BPA1/BPA2</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim" data-icon="check_circle">check_circle</span>
+<span>Verifikasi Mandiri</span>
+</div>
+</div>
+</div>
+<!-- Right Dashboard Preview Mockup -->
+<div class="lg:col-span-6">
+<div class="rounded-xl bg-surface-white text-on-surface shadow-xl border border-border-warm overflow-hidden">
+<!-- Mockup Top Bar -->
+<div class="flex items-center justify-between px-5 py-3.5 bg-background-cream border-b border-border-warm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-status-success"></span>
+<span class="ml-2 text-label-md font-label-md text-on-surface-variant">Pratinjau Rekap Tahunan • 2025</span>
+</div>
+<span class="inline-flex items-center gap-1 rounded-full bg-surface-white px-2.5 py-0.5 text-caption font-caption text-status-locked border border-border-warm">
+<span class="material-symbols-outlined text-[14px]" data-icon="lock">lock</span>
+<span>Terkunci</span>
+</span>
+</div>
+<!-- Mockup Summary Cards -->
+<div class="p-5 space-y-5">
+<div class="grid grid-cols-2 gap-3">
+<div class="rounded-lg bg-background-cream p-3.5 border border-border-warm">
+<p class="text-label-md font-label-md text-on-surface-variant">Total Penghasilan Bruto</p>
+<p class="text-title-md font-title-md text-on-surface tabular-nums mt-1">Rp 78.450.000</p>
+</div>
+<div class="rounded-lg bg-background-cream p-3.5 border border-border-warm">
+<p class="text-label-md font-label-md text-on-surface-variant">Total PPh 21 Dipotong</p>
+<p class="text-title-md font-title-md text-primary-container tabular-nums mt-1">Rp 2.140.000</p>
+</div>
+</div>
+<!-- Mockup Table -->
+<div class="rounded-lg border border-border-warm overflow-hidden">
+<div class="bg-background-cream px-4 py-2.5 flex items-center justify-between border-b border-border-warm">
+<span class="text-label-md font-label-md font-semibold text-on-surface">Status Rekonsiliasi Pegawai</span>
+<span class="text-caption font-caption text-on-surface-variant">Contoh Data</span>
+</div>
+<div class="divide-y divide-border-warm">
+<div class="px-4 py-3 flex items-center justify-between">
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Pegawai ASN 01</p>
+<p class="text-caption font-caption text-on-surface-variant tabular-nums">12/12 Bulan Lengkap</p>
+</div>
+<span class="inline-flex items-center gap-1 rounded-full bg-surface-container-low px-2.5 py-1 text-caption font-caption font-medium text-status-success">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span>Sesuai</span>
+</span>
+</div>
+<div class="px-4 py-3 flex items-center justify-between">
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Pegawai ASN 02</p>
+<p class="text-caption font-caption text-on-surface-variant tabular-nums">12/12 Bulan Lengkap</p>
+</div>
+<span class="inline-flex items-center gap-1 rounded-full bg-tertiary-fixed/40 px-2.5 py-1 text-caption font-caption font-medium text-status-warning">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span>Belum Diverifikasi</span>
+</span>
+</div>
+<div class="px-4 py-3 flex items-center justify-between">
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Pegawai ASN 03</p>
+<p class="text-caption font-caption text-on-surface-variant tabular-nums">Selisih Rp 45.000 pada BPA1</p>
+</div>
+<span class="inline-flex items-center gap-1 rounded-full bg-error-container/60 px-2.5 py-1 text-caption font-caption font-medium text-destructive-red">
+<span class="material-symbols-outlined text-[14px]" data-icon="error">error</span>
+<span>Perlu Koreksi</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Cards Section -->
+<section class="py-16 lg:py-20 bg-background-cream" id="fitur">
+<div class="max-w-7xl mx-auto px-6">
+<div class="max-w-2xl mb-12">
+<p class="text-label-lg font-label-lg font-semibold text-primary-container">Fitur Utama</p>
+<h2 class="mt-2 font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface">
+            Dirancang untuk Ketertiban Administrasi Pajak Sekolah
+          </h2>
+<p class="mt-3 font-body-lg text-body-lg text-on-surface-variant">
+            Membantu Bendahara dan Guru ASN SDN 047 Tarakan memantau kesesuaian data gaji dan bukti potong tanpa perlu membuka puluhan berkas terpisah.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="rounded-xl bg-surface-white border border-border-warm p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary-container flex items-center justify-center mb-5">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Rekap 12 Bulan</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Konsolidasi gaji pokok, tunjangan keluarga, tunjangan jabatan, dan potongan iuran wajib dari Januari hingga Desember dalam satu tabel terstruktur.
+            </p>
+</div>
+<!-- Feature 2 -->
+<div class="rounded-xl bg-surface-white border border-border-warm p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="w-11 h-11 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant flex items-center justify-center mb-5">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cocokkan Bukti Potong</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Bandingkan total penghasilan bruto dan PPh 21 terpotong dengan dokumen BPA1/BPA2 secara cepat untuk mendeteksi selisih sebelum lapor Coretax.
+            </p>
+</div>
+<!-- Feature 3 -->
+<div class="rounded-xl bg-surface-white border border-border-warm p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="w-11 h-11 rounded-lg bg-surface-container text-primary-container flex items-center justify-center mb-5">
+<span class="material-symbols-outlined" data-icon="how_to_reg">how_to_reg</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Verifikasi Pegawai</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Setiap guru dan tenaga kependidikan dapat meninjau rincian rekap tahunannya sendiri dan menandai status sesuai atau perlu koreksi.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3-Step Workflow Section -->
+<section class="py-16 lg:py-20 bg-surface-white border-t border-border-warm" id="alur-kerja">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<p class="text-label-lg font-label-lg font-semibold text-primary-container">Alur Kerja</p>
+<h2 class="mt-2 font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface">
+            Tiga Langkah Menuju SPT Tahunan yang Rapi
+          </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Step 1 -->
+<div class="rounded-xl bg-background-cream border border-border-warm p-6">
+<div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-on-primary text-label-lg font-label-lg font-bold mb-4">
+              1
+            </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">1. Input &amp; Impor Bulanan</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Bendahara menginput atau mengimpor daftar gaji bulanan ASN SDN 047 Tarakan beserta rincian tunjangan dan potongan pajak.
+            </p>
+</div>
+<!-- Step 2 -->
+<div class="rounded-xl bg-background-cream border border-border-warm p-6">
+<div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-on-primary text-label-lg font-label-lg font-bold mb-4">
+              2
+            </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">2. Rekap &amp; Pencocokan BPA1/BPA2</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Sistem menjumlahkan nominal 12 bulan secara otomatis untuk disandingkan dengan bukti potong BPA1/BPA2 dari instansi.
+            </p>
+</div>
+<!-- Step 3 -->
+<div class="rounded-xl bg-background-cream border border-border-warm p-6">
+<div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-on-primary text-label-lg font-label-lg font-bold mb-4">
+              3
+            </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">3. Verifikasi Mandiri Pegawai</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Pegawai memeriksa ringkasan tahunan masing-masing, mengonfirmasi kesesuaian data, lalu siap melapor ke Coretax.
+            </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background-cream border-t border-border-warm" id="bantuan">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-6 py-8 max-w-7xl mx-auto gap-4">
+<div class="space-y-1 text-center md:text-left">
+<p class="font-body-md text-body-md text-on-surface font-medium">
+          © 2025 ASN PayTax SDN 047 Tarakan. Hak Cipta Dilindungi.
+        </p>
+<p class="font-caption text-caption text-on-surface-variant">
+          Alat bantu internal SDN 047 Tarakan. Bukan kalkulator pajak resmi dan tidak terhubung langsung ke Coretax.
+        </p>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#privasi">Kebijakan Privasi</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#syarat">Syarat &amp; Ketentuan</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#bantuan-coretax">Bantuan Coretax</a>
+</div>
+</div>
+</footer>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
