@@ -65,6 +65,7 @@ function pegawai(){
   let kini={};
   function isi(p){kini=p;for(const key in isian)id(isian[key]).value=p[key]||'';const s=id('statusSelect');s.selectedIndex=[...s.options].findIndex(o=>/non|tidak/i.test(o.text)===(p.aktif==='tidak'));}
   form=p=>{isi(p);openDrawer();};
+  if(S.peran==='admin'){const w=document.createElement('div');tb.closest('table').parentElement.before(w);tombolImpor(w,'pegawai',muat);}
   id('openDrawerBtn').addEventListener('click',()=>isi({}));
   id('saveDrawerBtn').addEventListener('click',async e=>{
     e.preventDefault();e.stopImmediatePropagation();const b=e.currentTarget;b.disabled=true;
@@ -74,6 +75,27 @@ function pegawai(){
     b.disabled=false;},true);
 }
 
+function xlsx(){return window.XLSX?Promise.resolve():new Promise((ok,gagal)=>{const s=document.createElement('script');s.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';s.onload=ok;s.onerror=()=>gagal(Error('Pustaka Excel gagal dimuat. Periksa internet.'));document.head.append(s);});}
+function tombolImpor(tempat,jenis,selesai){
+  const d=document.createElement('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';
+  const g='border:1px solid #8A1538;color:#8A1538;background:#fff;border-radius:8px;padding:8px 14px';
+  d.innerHTML=`<button type="button" style="${g}">Unduh Template ${jenis}</button><button type="button" style="${g}">Unggah Excel ${jenis}</button><input type="file" accept=".xlsx,.xls" hidden>`;
+  tempat.append(d);const [unduh,unggah,file]=d.children;
+  unduh.onclick=async e=>{e.stopPropagation();try{
+    await xlsx();let head=['NIP','Nama','Status ASN','Golongan','PTKP','NIK/NPWP'],isi=[];
+    if(jenis==='gaji'){const D=await api('data'),th=+S.tahun||new Date().getFullYear(),bl=+S.bulan||1;
+      head=['NIP','Nama','Tahun','Bulan',...D.komponen.map(k=>k.nama)];isi=D.pegawai.map(p=>[p.nip,p.nama,th,bl]);}
+    const ws=XLSX.utils.aoa_to_sheet([head,...isi]);
+    if(jenis==='pegawai'){for(let r=1;r<=200;r++)[0,5].forEach(c=>ws[XLSX.utils.encode_cell({r,c})]={t:'s',v:'',z:'@'});ws['!ref']='A1:F201';}
+    ws['!cols']=head.map(()=>({wch:22}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Data');XLSX.writeFile(wb,`template-${jenis}.xlsx`);
+  }catch(x){alert(x.message);}};
+  unggah.onclick=e=>{e.stopPropagation();file.click();};
+  file.onchange=async()=>{const f=file.files[0];if(!f)return;try{
+    await xlsx();const wb=XLSX.read(await f.arrayBuffer());
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}).filter(r=>String(r.NIP).trim());
+    if(confirm(`Impor ${rows.length} baris data ${jenis}? Data yang sama akan diperbarui.`)){const n=await api('simpanImpor',{jenis,rows});await selesai();alert(n+' baris berhasil diimpor.');}
+  }catch(x){alert(x.message);}file.value='';};
+}
 function formulir(judul,isian,simpan){
   const d=document.createElement('dialog');d.style.cssText='border-radius:12px;padding:20px;width:min(380px,92vw)';
   d.innerHTML=`<form><h2 style="font-weight:700">${judul}</h2>`+isian.map(([n,l,t])=>`<label style="display:block;margin-top:8px">${l}<input name="${n}" type="${t||'text'}" style="width:100%;border-radius:8px"></label>`).join('')+'<button type="submit" style="background:#8A1538;color:#fff;padding:8px 16px;border-radius:8px;margin-top:12px">Simpan</button> <button type="button">Batal</button></form>';
@@ -127,6 +149,7 @@ async function data(){
     if(q('#pg'))q('#pg').onchange=e=>{pid=S.pid=e.target.value;gambar();};
     if(q('#tk'))q('#tk').onclick=()=>formulir('Tambah Komponen',[['nama','Nama'],['jenis','Jenis: penghasilan / potongan'],['perlakuan','Pajak: tidak final / final']],async d=>{await api('simpanKomponen',{data:d});await muat();});
     main.querySelectorAll('[data-bpa]').forEach(b=>b.onclick=()=>formulir('Bruto pada bukti potong',[['bruto','Penghasilan bruto','number']],async d=>{await api('simpanBukti',{id_pegawai:b.dataset.bpa,tahun,...d});await muat();}));
+    if(hal==='rekap.html'&&S.peran!=='pegawai')tombolImpor(q('h1').parentElement,'gaji',muat);
     if(q('#ctk'))q('#ctk').onclick=()=>print();
     if(q('#csv'))q('#csv').onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+[...main.querySelector('table').rows].map(r=>[...r.cells].map((c,i)=>'"'+(i?c.textContent.replace(/\./g,''):c.textContent.replace(/^[=+\-@]/,"'$&")).replace(/"/g,'""')+'"').join(';')).join('\n')]));l.download=`rekap-${tahun}.csv`;l.click();};
     const f=q('#gj');if(f){
